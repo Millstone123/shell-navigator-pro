@@ -1,0 +1,32 @@
+{
+  "name": "shell-navigator-pro",
+  "version": "2.1.0",
+  "description": "Modern shell utility for faster terminal workflows with intelligent command routing",
+  "keywords": [
+    "shell",
+    "zsh",
+    "bash",
+    "productivity",
+    "terminal",
+    "terminal-emulator",
+    "shell-script"
+  ],
+  "homepage": "https://github.com/Millstone123/shell-navigator-pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Millstone123/shell-navigator-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Millstone123/shell-navigator-pro/issues"
+  },
+  "author": "Shell Navigator Contributors",
+  "license": "MIT",
+  "scripts": {
+    "test": "bash -n config.sh && echo 'Syntax check passed'",
+    "install": "bash setup.sh",
+    "lint": "shellcheck config.sh"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

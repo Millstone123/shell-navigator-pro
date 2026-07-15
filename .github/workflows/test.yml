@@ -1,0 +1,46 @@
+name: Shell Compatibility Tests
+
+on:
+  push:
+    branches: [ master, main, develop ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        shell: [bash, zsh]
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Test config loading - bash
+      if: matrix.shell == 'bash'
+      run: bash config.sh
+
+    - name: Test config loading - zsh
+      if: matrix.shell == 'zsh'
+      run: zsh -c 'source config.sh'
+
+    - name: Verify initialization
+      run: |
+        if [ -f "${HOME}/.shell-nav/logs/startup.log" ]; then
+          echo "✓ Initialization successful"
+          cat ${HOME}/.shell-nav/logs/startup.log
+        fi
+
+    - name: Check for shell errors
+      run: bash -n config.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: ShellCheck
+      uses: ludeeus/action-shellcheck@master
+      with:
+        scandir: './config.sh'
