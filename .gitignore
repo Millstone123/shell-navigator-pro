@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+*.lock
+.env
+
+# Shell Navigator Pro
+.shell-nav/
+.shell-nav-custom.sh
+
+# OS files
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
